@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --apple-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *::selection {
+    background-color: rgba(16, 185, 129, 0.35);
+    color: #ffffff;
+  }
+
+  body {
+    @apply bg-black text-white min-h-screen selection:bg-emerald-500/30 selection:text-white antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    letter-spacing: -0.011em;
+    background-color: #000000;
+  }
+}
+
+/* Apple-style Fluid Press Feedback */
+.apple-press {
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), opacity 120ms ease, background-color 150ms ease;
+  will-change: transform;
+}
+.apple-press:active {
+  transform: scale(0.97);
+}
+
+/* Translucent Obsidian Glass Panels - Apple Depth & Neutral Muted Gray Borders */
+.glass-panel {
+  background: rgba(13, 14, 18, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #1f2228;
+}
+
+.glass-modal {
+  background: rgba(11, 12, 16, 0.98);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid #272b35;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
+}
+
+/* Neutral Monochrome Skeleton Shimmer - Pure Neutral Gray, Zero Blue */
+@keyframes shimmerWave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #14161d;
+}
+
+.skeleton-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerWave 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  content: '';
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+  .apple-press {
+    transition: none;
+    transform: none !important;
+  }
+}
